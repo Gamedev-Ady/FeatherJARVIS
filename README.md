@@ -466,4 +466,4 @@ There is currently no automated installer, pinned Python dependency file, bundle
 
 ## License
 
-No license file is currently included. Unless and until a license is added, the repository should not be treated as granting permission to redistribute or modify the project.
+FeatherJARVIS is licensed under the [MIT License](LICENSE). You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the licence conditions.
