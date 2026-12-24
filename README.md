@@ -101,7 +101,21 @@ Speech models and third-party model binaries are not committed to this repositor
 
 Obtain the Piper `en_GB-alan-medium` voice and its matching JSON configuration from the [Piper voices project](https://github.com/rhasspy/piper). Place both files in `models/piper/`.
 
-Build whisper.cpp and download its Tiny model using the upstream project's instructions: [whisper.cpp](https://github.com/ggml-org/whisper.cpp). The source expects the executable and model at the exact paths shown above. The Vosk model is only used if Whisper fails; obtain the matching English-India model from [Vosk models](https://alphacephei.com/vosk/models).
+Build whisper.cpp from the repository root, then download the Tiny model. These commands create the exact executable and model paths expected by FeatherJARVIS:
+
+```bash
+mkdir -p third_party
+git clone https://github.com/ggml-org/whisper.cpp.git third_party/whisper.cpp
+cd third_party/whisper.cpp
+cmake -B build
+cmake --build build --config Release -j2
+bash ./models/download-ggml-model.sh tiny
+cd ../..
+```
+
+Afterward, the expected files are `third_party/whisper.cpp/build/bin/whisper-cli` and `third_party/whisper.cpp/models/ggml-tiny.bin`. The checkout is intentionally excluded from Git by `.gitignore`; each user builds it locally. See the upstream [whisper.cpp project](https://github.com/ggml-org/whisper.cpp) for build options and troubleshooting.
+
+The Vosk model is only used if Whisper fails; obtain the matching English-India model from [Vosk models](https://alphacephei.com/vosk/models) and place it at `models/vosk-model-small-en-in-0.4`.
 
 Speaker-authentication assets are not required for the default configuration because `AUTHENTICATION_ENABLED` is `False`. The FBANK matrix is loaded only if speaker feature extraction is invoked.
 
@@ -139,7 +153,17 @@ Protocol initialization applies the `JARVIS-GameDev` KDE color scheme at startup
 - `JARVIS-Programming`
 - `JARVIS-GameDev`
 
-These theme files are not included in this repository. Install or create the matching KDE color schemes before launching the application. Protocol wallpapers are optional; if supplied, place them in `~/Pictures/JARVIS/Wallpapers/` using one of these names: `study`, `programming`, or `gamedev` with a PNG, JPG, JPEG, or WEBP extension.
+These theme files are not included in this repository; the project does not create or install them automatically. Each scheme must be available to KDE under its exact name. To install a downloaded scheme file, place the corresponding files here:
+
+```bash
+mkdir -p ~/.local/share/color-schemes
+# Copy JARVIS-Study.colors, JARVIS-Programming.colors,
+# and JARVIS-GameDev.colors into this directory.
+```
+
+The filenames should be `JARVIS-Study.colors`, `JARVIS-Programming.colors`, and `JARVIS-GameDev.colors`, and each file must define a valid KDE color scheme. Alternatively, use **System Settings → Colors & Themes → Colors → Get New…** to find/install schemes, or create the three schemes yourself and save them with those names. Confirm that KDE can apply all three before starting FeatherJARVIS; `JARVIS-GameDev` is applied during startup. The source changes the color scheme and accent color; it does not generate the scheme files.
+
+Protocol wallpapers are optional. If supplied, place them in `~/Pictures/JARVIS/Wallpapers/` using one of these names: `study`, `programming`, or `gamedev` with a PNG, JPG, JPEG, or WEBP extension. Create that folder yourself if needed; no empty wallpaper folder or wallpaper images are included in the repository.
 
 ### 7. Launch FeatherJARVIS
 
