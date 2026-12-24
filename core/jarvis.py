@@ -53,9 +53,7 @@ VOSK_PATH = "models/vosk-model-small-en-in-0.4"
 WHISPER_BIN = "third_party/whisper.cpp/build/bin/whisper-cli"
 WHISPER_MODEL = "third_party/whisper.cpp/models/ggml-tiny.bin"
 
-matrix = np.fromfile(
-    FBANK_PATH, dtype=np.float32
-).reshape(80, 201)
+matrix = None
 
 
 def normalize(vector):
@@ -63,6 +61,14 @@ def normalize(vector):
 
 
 def extract_features(audio):
+    global matrix
+
+    if matrix is None:
+        matrix = np.fromfile(FBANK_PATH, dtype=np.float32)
+        if matrix.size != 80 * 201:
+            raise ValueError("Invalid speaker feature matrix.")
+        matrix = matrix.reshape(80, 201)
+
     padded = np.pad(audio, (200, 200))
 
     frames = np.lib.stride_tricks.sliding_window_view(
