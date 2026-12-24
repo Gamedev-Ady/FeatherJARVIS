@@ -1,0 +1,38 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+logs/
+*.log
+
+# Personal data and downloaded models
+data/
+models/
+core/*.backup
+
+# Private configuration
+config/.env
+
+# Local recovery and experimental files
+backups/
+core/*.bak
+mic-test.wav
+
+# Separately managed dependency checkout
+third_party/whisper.cpp/
+
+# Local pre-change recovery copies
+core/*.pre-*
+
+# Historical local recovery copies
+core/*.pre-*
+core/*_backup.py
+
+# Local speaker-authentication and audio diagnostics
+core/analyze_auth_recording.py
+core/speaker_*.py
+core/speech_test.py
+core/vad_*.py
+core/wakeword_test.py
